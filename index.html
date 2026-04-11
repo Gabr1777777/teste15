@@ -1,71 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mnna - Perfil</title>
+    <style>
+        /* CSS INTEGRADO */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .box_center {
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        /* Barra de Letras Lateral */
+        .aside_bar {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .aside_bar__letter {
+            width: 45px;
+            height: 45px;
+            background: #222;
+            border-radius: 8px;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #333;
+        }
+
+        .aside_bar__letter:hover {
+            background: #e91e63;
+        }
+
+        /* Área de Conteúdo */
+        .main_content {
+            flex: 1;
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 25px;
+            gap: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .main_left {
+            flex-direction: column;
+            width: 280px;
+            gap: 20px;
+        }
+
+        .user_data {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .user_data__img {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 10px;
+        }
+
+        .user_data__img img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #e91e63;
+        }
+
+        .online.green {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            width: 18px;
+            height: 18px;
+            background: #00ff00;
+            border-radius: 50%;
+            border: 3px solid #1a1a1a;
+        }
+
+        .user_data__name h2 {
+            font-size: 1.5rem;
+            margin-bottom: 2px;
+        }
+
+        .user_data__name span {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .user_about {
+            background: #252525;
+            padding: 15px;
+            border-radius: 10px;
+            font-style: italic;
+            text-align: center;
+            color: #ccc;
+        }
+
+        .btn_button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #e91e63;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn_button:hover {
+            background: #ff4081;
+            transform: translateY(-2px);
+        }
+
+        /* Banner e Video à Direita */
+        .main_right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .photo_banner {
+            width: 100%;
+            height: 180px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .photo_banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video_box {
+            flex: 1;
+            min-height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* Seção Inferior de Vídeos */
+        .video_content {
+            margin-top: 30px;
+        }
+
+        .header_video {
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 0 5px;
+        }
+
+        .header_video__title {
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header_video__title svg {
+            color: #ff0000;
+            font-size: 1.5rem;
+        }
+
+        .close_video {
+            background: none;
+            border: none;
+            color: #555;
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .main_video .videos_list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .video_row {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .video_row__box {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .video_row span {
+            font-size: 0.85rem;
+            color: #bbb;
+            line-height: 1.2;
+            height: 2.4em;
+            overflow: hidden;
+        }
+
+        iframe {
+            border: none;
+        }
+
+        /* Responsividade Básica */
+        @media (max-width: 768px) {
+            .box_center { flex-direction: column; }
+            .main_content { flex-direction: column; }
+            .main_left { width: 100%; }
+            .aside_bar { flex-direction: row; width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
 <div id="root">
-  <div class="App">
-    <div class="container">
-      <div class="box_center flex">
-        <div class="aside_bar flex">
-          <div class="aside_bar__letter flex"><div class="letter_front flex"><span>m</span></div><div class="letter_back flex"><span>m</span></div></div>
-          <div class="aside_bar__letter flex"><div class="letter_front flex"><span>n</span></div><div class="letter_back flex"><span>n</span></div></div>
-          <div class="aside_bar__letter flex"><div class="letter_front flex"><span>n</span></div><div class="letter_back flex"><span>n</span></div></div>
-          <div class="aside_bar__letter flex"><div class="letter_front flex"><span>a</span></div><div class="letter_back flex"><span>a</span></div></div>
+    <div class="App">
+        <div class="container">
+            
+            <div class="box_center flex">
+                <aside class="aside_bar flex">
+                    <div class="aside_bar__letter flex"><span>m</span></div>
+                    <div class="aside_bar__letter flex"><span>n</span></div>
+                    <div class="aside_bar__letter flex"><span>n</span></div>
+                    <div class="aside_bar__letter flex"><span>a</span></div>
+                </aside>
+
+                <main class="main_content flex">
+                    <div class="main_left flex">
+                        <div class="user_data flex">
+                            <div class="user_data__img flex">
+                                <img src="Z8OtVir.jpeg" alt="Mnna">
+                                <div class="online green"></div>
+                            </div>
+                            <div class="user_data__name">
+                                <h2>Mnna</h2>
+                                <span>1013</span>
+                            </div>
+                        </div>
+                        <div class="user_about">
+                            <p>"Amor É Fogo Que Arde Sem Se Ver!!"</p>
+                        </div>
+                        <button class="btn_button">Mais Vídeos</button>
+                    </div>
+
+                    <div class="main_right">
+                        <div class="photo_banner flex">
+                            <img loading="lazy" src="Z8OtVir.jpeg" alt="Banner">
+                        </div>
+                        <div class="video_box">
+                            <iframe width="100%" height="100%" src="https://www.youtube.com/embed/WhGPI3vclgs" title="Video Principal" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </main>
+            </div>
+
+            <section class="video_content">
+                <div class="header_video flex">
+                    <div class="header_video__title flex">
+                        <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                        <h3>Meus Vídeos</h3>
+                    </div>
+                    <button class="close_video flex">✕</button>
+                </div>
+
+                <div class="main_video">
+                    <div class="videos_list flex">
+                        <div class="video_row flex">
+                            <div class="video_row__box">
+                                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/WhGPI3vclgs" allowfullscreen></iframe>
+                            </div>
+                            <span>Manu Bahtidão - Vinho Branco (Vídeo Oficial)</span>
+                        </div>
+
+                        <div class="video_row flex">
+                            <div class="video_row__box">
+                                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/O9ABgG5SRSk" allowfullscreen></iframe>
+                            </div>
+                            <span>RAFFA TORRES - A Vida É Um Rio</span>
+                        </div>
+
+                        <div class="video_row flex">
+                            <div class="video_row__box">
+                                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/A2HvRcZlHvg" allowfullscreen></iframe>
+                            </div>
+                            <span>Tribo da Periferia - Nosso Plano</span>
+                        </div>
+
+                        <div class="video_row flex">
+                            <div class="video_row__box">
+                                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/W6bcNEWXM1s" allowfullscreen></iframe>
+                            </div>
+                            <span>Daniel Santacruz - Ojos Prohibidos</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
-        <div class="main_content flex">
-          <div class="main_left flex">
-            <div class="user_data flex">
-              <div class="user_data__img flex">
-                <img src="https://i.postimg.cc/95H3CcCj/95H3CcCjYIsH.png" alt="Mnna">
-                <div class="online green"></div>
-              </div>
-              <div class="user_data__name">
-                <h2>Mnna</h2>
-                <span>1013</span>
-              </div>
-            </div>
-            <div class="user_about">
-              <p>Amor É Fogo Que Arde Sem Se Ver!!</p>
-            </div>
-            <button class="btn_button">Mais Videos</button>
-          </div>
-          <div class="main_right">
-            <div class="photo_banner flex">
-              <img loading="lazy" src="https://i.postimg.cc/95H3CcCj/95H3CcCjYIsH.png" alt="Mnna">
-            </div>
-            <div class="video_box">
-              <iframe width="100%" height="100%" src="https://www.youtube.com/embed/WhGPI3vclgs" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="video_content">
-        <div class="header_video flex">
-          <div class="header_video__title flex">
-            <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
-            <h3>Meus Videos</h3>
-          </div>
-          <button class="close_video flex">
-            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"></path></svg>
-          </button>
-        </div>
-        <div class="main_video">
-          <div class="videos_list flex">
-            <div class="video_row flex">
-              <div class="video_row__box"><iframe width="100%" height="100%" src="https://www.youtube.com/embed/WhGPI3vclgs" frameborder="0"></iframe></div>
-              <span>Manu Bahtidão - Vinho Branco</span>
-            </div>
-            <div class="video_row flex">
-              <div class="video_row__box"><iframe width="100%" height="100%" src="https://www.youtube.com/embed/O9ABgG5SRSk" frameborder="0"></iframe></div>
-              <span>RAFFA TORRES - A Vida É Um Rio</span>
-            </div>
-            <div class="video_row flex">
-              <div class="video_row__box"><iframe width="100%" height="100%" src="https://www.youtube.com/embed/A2HvRcZlHvg" frameborder="0"></iframe></div>
-              <span>Tribo da Periferia - Nosso Plano</span>
-            </div>
-            <div class="video_row flex">
-              <div class="video_row__box"><iframe width="100%" height="100%" src="https://www.youtube.com/embed/W6bcNEWXM1s" frameborder="0"></iframe></div>
-              <span>Daniel Santacruz - Ojos Prohibidos</span>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
-  </div>
 </div>
+
+</body>
+</html>
