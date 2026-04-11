@@ -17,6 +17,16 @@
             background-color: #0f0f0f;
             color: #ffffff;
             padding: 20px;
+            /* Bloqueio visual de seleção */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        img {
+            -webkit-user-drag: none;
+            user-drag: none;
         }
 
         .flex {
@@ -24,7 +34,7 @@
         }
 
         .container {
-            ax-width: 1100px;
+            max-width: 1100px;
             margin: 0 auto;
         }
 
@@ -173,11 +183,11 @@
         /* Seção Inferior de Vídeos */
         .video_content {
             margin-top: 30px;
-            display: none; /* Initially hide the video content section */
+            display: none;
         }
 
         .video_content.active {
-            display: block; /* Show when active class is added */
+            display: block;
         }
 
         .header_video {
@@ -236,6 +246,28 @@
             border: none;
         }
 
+        /* Estilização do Alerta (Toast) */
+        #security-alert {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #e91e63;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            display: none;
+            z-index: 10000;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; bottom: 10px; }
+            to { opacity: 1; bottom: 20px; }
+        }
+
         /* Responsividade Básica */
         @media (max-width: 768px) {
             .box_center { flex-direction: column; }
@@ -274,7 +306,8 @@
                         <div class="user_about">
                             <p>"Cada qual sabe amar a seu modo; o modo, pouco importa; o essencial é que saiba amar !!"</p>
                         </div>
-                        <button class="btn_button" id="toggleVideos">Mais Vídeos</button> </div>
+                        <button class="btn_button" id="toggleVideos">Mais Vídeos</button>
+                    </div>
 
                     <div class="main_right">
                         <div class="photo_banner flex">
@@ -287,12 +320,14 @@
                 </main>
             </div>
 
-            <section class="video_content" id="videoContent"> <div class="header_video flex">
+            <section class="video_content" id="videoContent">
+                <div class="header_video flex">
                     <div class="header_video__title flex">
                         <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
                         <h3>Meus Vídeos</h3>
                     </div>
-                    <button class="close_video flex" id="closeVideos">✕</button> </div>
+                    <button class="close_video flex" id="closeVideos">✕</button>
+                </div>
 
                 <div class="main_video">
                     <div class="videos_list flex">
@@ -330,8 +365,10 @@
     </div>
 </div>
 
+<div id="security-alert">Copyright - Acesso Proibido</div>
+
 <script>
-    // Javascript to handle showing/hiding videos
+    // Gerenciamento de Vídeos
     const toggleButton = document.getElementById('toggleVideos');
     const closeButton = document.getElementById('closeVideos');
     const videoContent = document.getElementById('videoContent');
@@ -343,6 +380,39 @@
     closeButton.addEventListener('click', () => {
         videoContent.classList.remove('active');
     });
+
+    // Travas de Segurança
+    (function() {
+        const alertBox = document.getElementById('security-alert');
+
+        function showAlert() {
+            alertBox.style.display = 'block';
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 2000);
+        }
+
+        // Bloqueio de Botão Direito
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            showAlert();
+        });
+
+        // Bloqueio de Ctrl + U
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) {
+                e.preventDefault();
+                showAlert();
+            }
+        });
+
+        // Bloqueio de Arrastar Imagens
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('dragstart', (e) => {
+                e.preventDefault();
+            });
+        });
+    })();
 </script>
 
 </body>
