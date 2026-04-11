@@ -17,7 +17,6 @@
             background-color: #0f0f0f;
             color: #ffffff;
             padding: 20px;
-            /* Bloqueio visual de seleção */
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
@@ -173,7 +172,7 @@
         }
 
         .video_box {
-            position: relative; /* Necessário para a trava */
+            position: relative;
             flex: 1;
             min-height: 250px;
             border-radius: 15px;
@@ -181,7 +180,7 @@
             background: #000;
         }
 
-        /* Proteção para o Iframe */
+        /* Camada de proteção inteligente */
         .video_overlay {
             position: absolute;
             top: 0;
@@ -189,7 +188,9 @@
             width: 100%;
             height: 100%;
             z-index: 10;
-            background: rgba(0,0,0,0);
+            background: transparent;
+            /* Permite que o clique esquerdo passe para o vídeo, mas o JS ainda pegará o clique direito */
+            pointer-events: auto; 
         }
 
         /* Seção Inferior de Vídeos */
@@ -239,7 +240,7 @@
         }
 
         .video_row__box {
-            position: relative; /* Necessário para a trava */
+            position: relative;
             width: 100%;
             aspect-ratio: 16/9;
             background: #000;
@@ -281,7 +282,6 @@
             to { opacity: 1; bottom: 20px; }
         }
 
-        /* Responsividade Básica */
         @media (max-width: 768px) {
             .box_center { flex-direction: column; }
             .main_content { flex-direction: column; }
@@ -290,12 +290,11 @@
         }
     </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 
 <div id="root">
     <div class="App">
         <div class="container">
-            
             <div class="box_center flex">
                 <aside class="aside_bar flex">
                     <div class="aside_bar__letter flex"><span>N</span></div>
@@ -327,7 +326,6 @@
                             <img loading="lazy" src="https://i.imgur.com/AR9ffUU.gif" alt="Banner">
                         </div>
                         <div class="video_box">
-                            <div class="video_overlay"></div>
                             <iframe width="100%" height="100%" src="https://www.youtube.com/embed/uxX0Qvr_eYo" title="Video Principal" allowfullscreen></iframe>
                         </div>
                     </div>
@@ -347,28 +345,24 @@
                     <div class="videos_list flex">
                         <div class="video_row flex">
                             <div class="video_row__box">
-                                <div class="video_overlay"></div>
                                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/WhGPI3vclgs" allowfullscreen></iframe>
                             </div>
                             <span>Manu Bahtidão - Vinho Branco (Vídeo Oficial)</span>
                         </div>
                         <div class="video_row flex">
                             <div class="video_row__box">
-                                <div class="video_overlay"></div>
                                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/O9ABgG5SRSk" allowfullscreen></iframe>
                             </div>
                             <span>RAFFA TORRES - A Vida É Um Rio</span>
                         </div>
                         <div class="video_row flex">
                             <div class="video_row__box">
-                                <div class="video_overlay"></div>
                                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/A2HvRcZlHvg" allowfullscreen></iframe>
                             </div>
                             <span>Tribo da Periferia - Nosso Plano</span>
                         </div>
                         <div class="video_row flex">
                             <div class="video_row__box">
-                                <div class="video_overlay"></div>
                                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/W6bcNEWXM1s" allowfullscreen></iframe>
                             </div>
                             <span>Daniel Santacruz - Ojos Prohibidos</span>
@@ -407,15 +401,16 @@
             }, 2000);
         }
 
-        // Bloqueio de Botão Direito (Geral e Overlays)
+        // Bloqueio de Botão Direito em toda a página (incluindo iframes)
         document.addEventListener('contextmenu', (e) => {
             e.preventDefault();
             showAlert();
+            return false;
         });
 
-        // Bloqueio de Ctrl + U e outras teclas de inspeção
+        // Bloqueio de Atalhos
         document.addEventListener('keydown', (e) => {
-            if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S')) {
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S' || e.key === 'c' || e.key === 'C')) {
                 e.preventDefault();
                 showAlert();
             }
@@ -425,7 +420,7 @@
             }
         });
 
-        // Bloqueio de Arrastar Imagens e Conteúdo
+        // Bloqueio de Arrastar Imagens
         document.addEventListener('dragstart', (e) => {
             e.preventDefault();
         });
