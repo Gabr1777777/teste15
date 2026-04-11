@@ -17,6 +17,7 @@
             background-color: #0f0f0f;
             color: #ffffff;
             padding: 20px;
+            /* Bloqueio de seleção de texto */
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
@@ -28,7 +29,9 @@
             user-drag: none;
         }
 
-        .flex { display: flex; }
+        .flex {
+            display: flex;
+        }
 
         .container {
             max-width: 1100px;
@@ -60,7 +63,9 @@
             border: 1px solid #333;
         }
 
-        .aside_bar__letter:hover { background: #e91e63; }
+        .aside_bar__letter:hover {
+            background: #e91e63;
+        }
 
         /* Área de Conteúdo */
         .main_content {
@@ -167,34 +172,12 @@
             object-fit: cover;
         }
 
-        /* CONTAINER DO VÍDEO COM TRAVA */
         .video_box {
-            position: relative;
             flex: 1;
             min-height: 250px;
             border-radius: 15px;
             overflow: hidden;
             background: #000;
-        }
-
-        .video_row__box {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16/9;
-            background: #000;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        /* A CAMADA PROTETORA */
-        .video_guard {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 999;
-            background: transparent;
         }
 
         /* Seção Inferior de Vídeos */
@@ -203,7 +186,9 @@
             display: none;
         }
 
-        .video_content.active { display: block; }
+        .video_content.active {
+            display: block;
+        }
 
         .header_video {
             justify-content: space-between;
@@ -241,6 +226,14 @@
             gap: 10px;
         }
 
+        .video_row__box {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
         .video_row span {
             font-size: 0.85rem;
             color: #bbb;
@@ -249,9 +242,11 @@
             overflow: hidden;
         }
 
-        iframe { border: none; }
+        iframe {
+            border: none;
+        }
 
-        /* Estilização do Alerta (Toast) */
+        /* Alerta de Segurança (Toast) */
         #security-alert {
             position: fixed;
             bottom: 20px;
@@ -286,6 +281,7 @@
 <div id="root">
     <div class="App">
         <div class="container">
+            
             <div class="box_center flex">
                 <aside class="aside_bar flex">
                     <div class="aside_bar__letter flex"><span>N</span></div>
@@ -317,7 +313,6 @@
                             <img loading="lazy" src="https://i.imgur.com/AR9ffUU.gif" alt="Banner">
                         </div>
                         <div class="video_box">
-                            <div class="video_guard"></div>
                             <iframe width="100%" height="100%" src="https://www.youtube.com/embed/uxX0Qvr_eYo" title="Video Principal" allowfullscreen></iframe>
                         </div>
                     </div>
@@ -337,28 +332,27 @@
                     <div class="videos_list flex">
                         <div class="video_row flex">
                             <div class="video_row__box">
-                                <div class="video_guard"></div>
                                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/WhGPI3vclgs" allowfullscreen></iframe>
                             </div>
                             <span>Manu Bahtidão - Vinho Branco (Vídeo Oficial)</span>
                         </div>
+
                         <div class="video_row flex">
                             <div class="video_row__box">
-                                <div class="video_guard"></div>
                                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/O9ABgG5SRSk" allowfullscreen></iframe>
                             </div>
                             <span>RAFFA TORRES - A Vida É Um Rio</span>
                         </div>
+
                         <div class="video_row flex">
                             <div class="video_row__box">
-                                <div class="video_guard"></div>
                                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/A2HvRcZlHvg" allowfullscreen></iframe>
                             </div>
                             <span>Tribo da Periferia - Nosso Plano</span>
                         </div>
+
                         <div class="video_row flex">
                             <div class="video_row__box">
-                                <div class="video_guard"></div>
                                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/W6bcNEWXM1s" allowfullscreen></iframe>
                             </div>
                             <span>Daniel Santacruz - Ojos Prohibidos</span>
@@ -378,8 +372,13 @@
     const closeButton = document.getElementById('closeVideos');
     const videoContent = document.getElementById('videoContent');
 
-    toggleButton.addEventListener('click', () => { videoContent.classList.toggle('active'); });
-    closeButton.addEventListener('click', () => { videoContent.classList.remove('active'); });
+    toggleButton.addEventListener('click', () => {
+        videoContent.classList.toggle('active');
+    });
+
+    closeButton.addEventListener('click', () => {
+        videoContent.classList.remove('active');
+    });
 
     // Travas de Segurança
     (function() {
@@ -387,18 +386,20 @@
 
         function showAlert() {
             alertBox.style.display = 'block';
-            setTimeout(() => { alertBox.style.display = 'none'; }, 2000);
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 2000);
         }
 
-        // Bloqueio Geral de Clique Direito
-        document.addEventListener('contextmenu', e => {
+        // Bloqueia clique direito em tudo (Janela principal e elementos)
+        window.addEventListener('contextmenu', (e) => {
             e.preventDefault();
             showAlert();
-        });
+        }, true);
 
-        // Bloqueio de Atalhos
-        document.addEventListener('keydown', e => {
-            if (e.ctrlKey && ['u','s','c'].includes(e.key.toLowerCase())) {
+        // Bloqueio de Atalhos (Ctrl+U, S, C, F12)
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S' || e.key === 'c' || e.key === 'C')) {
                 e.preventDefault();
                 showAlert();
             }
@@ -406,31 +407,19 @@
                 e.preventDefault();
                 showAlert();
             }
-        });
+        }, true);
 
-        // LÓGICA DA TRAVA SOBRE OS VÍDEOS
-        const guards = document.querySelectorAll('.video_guard');
-        guards.forEach(guard => {
-            // Se clicar com o Direito na trava: Bloqueia e avisa
-            guard.addEventListener('contextmenu', e => {
+        // Bloqueio de Arraste (Imagens e seleção)
+        document.addEventListener('dragstart', (e) => {
+            e.preventDefault();
+        });
+        
+        // Garante que o clique esquerdo passe livre para interação
+        document.addEventListener('mousedown', (e) => {
+            if (e.button === 2) { // 2 é o botão direito
                 e.preventDefault();
-                showAlert();
-            });
-
-            // Se clicar com o Esquerdo na trava:
-            guard.addEventListener('mousedown', e => {
-                if (e.button === 0) { // Botão Esquerdo
-                    guard.style.display = 'none'; // Some a trava
-                    
-                    // Espera 100ms para o clique chegar no YouTube e volta a trava
-                    setTimeout(() => {
-                        guard.style.display = 'block';
-                    }, 150);
-                }
-            });
+            }
         });
-
-        document.addEventListener('dragstart', e => e.preventDefault());
     })();
 </script>
 
