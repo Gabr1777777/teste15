@@ -17,6 +17,7 @@
             background-color: #0f0f0f;
             color: #ffffff;
             padding: 20px;
+            /* Bloqueio de seleção de texto */
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
@@ -172,25 +173,11 @@
         }
 
         .video_box {
-            position: relative;
             flex: 1;
             min-height: 250px;
             border-radius: 15px;
             overflow: hidden;
             background: #000;
-        }
-
-        /* Camada de proteção inteligente */
-        .video_overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 10;
-            background: transparent;
-            /* Permite que o clique esquerdo passe para o vídeo, mas o JS ainda pegará o clique direito */
-            pointer-events: auto; 
         }
 
         /* Seção Inferior de Vídeos */
@@ -240,7 +227,6 @@
         }
 
         .video_row__box {
-            position: relative;
             width: 100%;
             aspect-ratio: 16/9;
             background: #000;
@@ -260,7 +246,7 @@
             border: none;
         }
 
-        /* Estilização do Alerta (Toast) */
+        /* Alerta de Segurança (Toast) */
         #security-alert {
             position: fixed;
             bottom: 20px;
@@ -290,11 +276,12 @@
         }
     </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
 
 <div id="root">
     <div class="App">
         <div class="container">
+            
             <div class="box_center flex">
                 <aside class="aside_bar flex">
                     <div class="aside_bar__letter flex"><span>N</span></div>
@@ -349,18 +336,21 @@
                             </div>
                             <span>Manu Bahtidão - Vinho Branco (Vídeo Oficial)</span>
                         </div>
+
                         <div class="video_row flex">
                             <div class="video_row__box">
                                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/O9ABgG5SRSk" allowfullscreen></iframe>
                             </div>
                             <span>RAFFA TORRES - A Vida É Um Rio</span>
                         </div>
+
                         <div class="video_row flex">
                             <div class="video_row__box">
                                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/A2HvRcZlHvg" allowfullscreen></iframe>
                             </div>
                             <span>Tribo da Periferia - Nosso Plano</span>
                         </div>
+
                         <div class="video_row flex">
                             <div class="video_row__box">
                                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/W6bcNEWXM1s" allowfullscreen></iframe>
@@ -401,15 +391,14 @@
             }, 2000);
         }
 
-        // Bloqueio de Botão Direito em toda a página (incluindo iframes)
-        document.addEventListener('contextmenu', (e) => {
+        // Bloqueia clique direito em tudo (Janela principal e elementos)
+        window.addEventListener('contextmenu', (e) => {
             e.preventDefault();
             showAlert();
-            return false;
-        });
+        }, true);
 
-        // Bloqueio de Atalhos
-        document.addEventListener('keydown', (e) => {
+        // Bloqueio de Atalhos (Ctrl+U, S, C, F12)
+        window.addEventListener('keydown', (e) => {
             if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S' || e.key === 'c' || e.key === 'C')) {
                 e.preventDefault();
                 showAlert();
@@ -418,11 +407,18 @@
                 e.preventDefault();
                 showAlert();
             }
-        });
+        }, true);
 
-        // Bloqueio de Arrastar Imagens
+        // Bloqueio de Arraste (Imagens e seleção)
         document.addEventListener('dragstart', (e) => {
             e.preventDefault();
+        });
+        
+        // Garante que o clique esquerdo passe livre para interação
+        document.addEventListener('mousedown', (e) => {
+            if (e.button === 2) { // 2 é o botão direito
+                e.preventDefault();
+            }
         });
     })();
 </script>
