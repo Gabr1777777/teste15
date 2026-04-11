@@ -173,6 +173,11 @@
         /* Seção Inferior de Vídeos */
         .video_content {
             margin-top: 30px;
+            display: none; /* Initially hide the video content section */
+        }
+
+        .video_content.active {
+            display: block; /* Show when active class is added */
         }
 
         .header_video {
@@ -269,8 +274,7 @@
                         <div class="user_about">
                             <p>"Amor É Fogo Que Arde Sem Se Ver!!"</p>
                         </div>
-                        <button class="btn_button">Mais Vídeos</button>
-                    </div>
+                        <button class="btn_button" id="toggleVideos">Mais Vídeos</button> </div>
 
                     <div class="main_right">
                         <div class="photo_banner flex">
@@ -283,14 +287,12 @@
                 </main>
             </div>
 
-            <section class="video_content">
-                <div class="header_video flex">
+            <section class="video_content" id="videoContent"> <div class="header_video flex">
                     <div class="header_video__title flex">
                         <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
                         <h3>Meus Vídeos</h3>
                     </div>
-                    <button class="close_video flex">✕</button>
-                </div>
+                    <button class="close_video flex" id="closeVideos">✕</button> </div>
 
                 <div class="main_video">
                     <div class="videos_list flex">
@@ -327,6 +329,21 @@
         </div>
     </div>
 </div>
+
+<script>
+    // Javascript to handle showing/hiding videos
+    const toggleButton = document.getElementById('toggleVideos');
+    const closeButton = document.getElementById('closeVideos');
+    const videoContent = document.getElementById('videoContent');
+
+    toggleButton.addEventListener('click', () => {
+        videoContent.classList.toggle('active');
+    });
+
+    closeButton.addEventListener('click', () => {
+        videoContent.classList.remove('active');
+    });
+</script>
 
 </body>
 </html>
